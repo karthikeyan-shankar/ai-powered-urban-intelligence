@@ -69,8 +69,9 @@ Where it fails:
 Not built yet: helmet detection, face and number plate blurring, and checking whether a site was repaired.
 
 ## 7. Demo and pitch links
-- Demo video: TO BE ADDED
-- Pitch deck: TO BE ADDED
+- Demo video (`Krafters_Road_Safety_Film.mp4`): [team Drive folder](https://drive.google.com/drive/folders/1Ib6F2ucOcJ839np3i2jCubJP7-aiwdd8)
+- Pitch deck (`Krafters_Pitch_Deck.pdf`): [team Drive folder](https://drive.google.com/drive/folders/1Ib6F2ucOcJ839np3i2jCubJP7-aiwdd8)
+- Code: [github.com/karthikeyan-shankar/ai-powered-urban-intelligence](https://github.com/karthikeyan-shankar/ai-powered-urban-intelligence)
 
 ## 8. Team
 - Indira K: Team Leader
