@@ -1,0 +1,7 @@
+flask>=3.0.0
+gunicorn>=21.2.0
+numpy>=1.24.0
+ultralytics==8.4.142
+opencv-python
+lap
+pytest

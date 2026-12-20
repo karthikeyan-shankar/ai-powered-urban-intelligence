@@ -1,0 +1,430 @@
+[
+  {
+    "event_id": "demo_pedestrians_ped_0",
+    "event_type": "pedestrian_exposure",
+    "timestamp": "2026-12-18T13:03:01+00:00",
+    "video_time_s": 1.5,
+    "gps": {
+      "lat": 11.016875,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_pedestrians",
+    "confidence": 0.6,
+    "data": {
+      "pedestrians": 1.23,
+      "two_wheelers": 0.0,
+      "vehicles": 9.43,
+      "max_near_vehicle": 2,
+      "share_of_time_near_vehicle": 0.23
+    },
+    "status": "needs second pass",
+    "detections_merged": 1,
+    "confirmation_count": 1,
+    "confirming_buses": [
+      "bus_04"
+    ]
+  },
+  {
+    "event_id": "demo_pedestrians_ped_3",
+    "event_type": "pedestrian_exposure",
+    "timestamp": "2026-12-18T13:03:01+00:00",
+    "video_time_s": 10.5,
+    "gps": {
+      "lat": 11.017326,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_pedestrians",
+    "confidence": 0.59,
+    "data": {
+      "pedestrians": 6.03,
+      "two_wheelers": 0.0,
+      "vehicles": 7.87,
+      "max_near_vehicle": 1,
+      "share_of_time_near_vehicle": 0.27
+    },
+    "status": "needs second pass",
+    "detections_merged": 1,
+    "confirmation_count": 1,
+    "confirming_buses": [
+      "bus_04"
+    ]
+  },
+  {
+    "event_id": "demo_pedestrians_ped_5",
+    "event_type": "pedestrian_exposure",
+    "timestamp": "2026-12-18T13:03:01+00:00",
+    "video_time_s": 16.5,
+    "gps": {
+      "lat": 11.017626,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_pedestrians",
+    "confidence": 0.6,
+    "data": {
+      "pedestrians": 2.93,
+      "two_wheelers": 0.0,
+      "vehicles": 9.97,
+      "max_near_vehicle": 2,
+      "share_of_time_near_vehicle": 0.3
+    },
+    "status": "needs second pass",
+    "detections_merged": 1,
+    "confirmation_count": 1,
+    "confirming_buses": [
+      "bus_04"
+    ]
+  },
+  {
+    "event_id": "demo_pedestrians_ped_6",
+    "event_type": "pedestrian_exposure",
+    "timestamp": "2026-12-18T13:03:01+00:00",
+    "video_time_s": 19.5,
+    "gps": {
+      "lat": 11.017776,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_pedestrians",
+    "confidence": 0.55,
+    "data": {
+      "pedestrians": 4.5,
+      "two_wheelers": 0.23,
+      "vehicles": 8.7,
+      "max_near_vehicle": 2,
+      "share_of_time_near_vehicle": 0.3
+    },
+    "status": "needs second pass",
+    "detections_merged": 1,
+    "confirmation_count": 1,
+    "confirming_buses": [
+      "bus_04"
+    ]
+  },
+  {
+    "event_id": "demo_pedestrians_ped_8",
+    "event_type": "pedestrian_exposure",
+    "timestamp": "2026-12-18T13:03:01+00:00",
+    "video_time_s": 25.5,
+    "gps": {
+      "lat": 11.018076,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_pedestrians",
+    "confidence": 0.54,
+    "data": {
+      "pedestrians": 2.4,
+      "two_wheelers": 0.0,
+      "vehicles": 9.23,
+      "max_near_vehicle": 2,
+      "share_of_time_near_vehicle": 0.47
+    },
+    "status": "needs second pass",
+    "detections_merged": 1,
+    "confirmation_count": 1,
+    "confirming_buses": [
+      "bus_04"
+    ]
+  },
+  {
+    "event_id": "demo_pedestrians_ped_11",
+    "event_type": "pedestrian_exposure",
+    "timestamp": "2026-12-18T13:03:01+00:00",
+    "video_time_s": 34.5,
+    "gps": {
+      "lat": 11.018527,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_pedestrians",
+    "confidence": 0.63,
+    "data": {
+      "pedestrians": 2.67,
+      "two_wheelers": 0.0,
+      "vehicles": 8.97,
+      "max_near_vehicle": 1,
+      "share_of_time_near_vehicle": 0.17
+    },
+    "status": "needs second pass",
+    "detections_merged": 1,
+    "confirmation_count": 1,
+    "confirming_buses": [
+      "bus_04"
+    ]
+  },
+  {
+    "event_id": "demo_pedestrians_ped_13",
+    "event_type": "pedestrian_exposure",
+    "timestamp": "2026-12-18T13:03:01+00:00",
+    "video_time_s": 40.5,
+    "gps": {
+      "lat": 11.018827,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_pedestrians",
+    "confidence": 0.62,
+    "data": {
+      "pedestrians": 1.93,
+      "two_wheelers": 0.0,
+      "vehicles": 9.1,
+      "max_near_vehicle": 2,
+      "share_of_time_near_vehicle": 0.63
+    },
+    "status": "needs second pass",
+    "detections_merged": 1,
+    "confirmation_count": 1,
+    "confirming_buses": [
+      "bus_04"
+    ]
+  },
+  {
+    "event_id": "demo_pedestrians_ped_14",
+    "event_type": "pedestrian_exposure",
+    "timestamp": "2026-12-18T13:03:01+00:00",
+    "video_time_s": 43.5,
+    "gps": {
+      "lat": 11.018977,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_pedestrians",
+    "confidence": 0.63,
+    "data": {
+      "pedestrians": 3.2,
+      "two_wheelers": 0.0,
+      "vehicles": 11.37,
+      "max_near_vehicle": 2,
+      "share_of_time_near_vehicle": 1.0
+    },
+    "status": "needs second pass",
+    "detections_merged": 1,
+    "confirmation_count": 1,
+    "confirming_buses": [
+      "bus_04"
+    ]
+  },
+  {
+    "event_id": "demo_pedestrians_ped_15",
+    "event_type": "pedestrian_exposure",
+    "timestamp": "2026-12-18T13:03:01+00:00",
+    "video_time_s": 46.5,
+    "gps": {
+      "lat": 11.019127,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_pedestrians",
+    "confidence": 0.62,
+    "data": {
+      "pedestrians": 3.63,
+      "two_wheelers": 0.0,
+      "vehicles": 10.63,
+      "max_near_vehicle": 1,
+      "share_of_time_near_vehicle": 0.37
+    },
+    "status": "needs second pass",
+    "detections_merged": 1,
+    "confirmation_count": 1,
+    "confirming_buses": [
+      "bus_04"
+    ]
+  },
+  {
+    "event_id": "demo_pedestrians_ped_16",
+    "event_type": "pedestrian_exposure",
+    "timestamp": "2026-12-18T13:03:01+00:00",
+    "video_time_s": 49.5,
+    "gps": {
+      "lat": 11.019277,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_pedestrians",
+    "confidence": 0.76,
+    "data": {
+      "pedestrians": 1.9,
+      "two_wheelers": 0.0,
+      "vehicles": 10.67,
+      "max_near_vehicle": 2,
+      "share_of_time_near_vehicle": 0.6
+    },
+    "status": "needs second pass",
+    "detections_merged": 1,
+    "confirmation_count": 1,
+    "confirming_buses": [
+      "bus_04"
+    ]
+  },
+  {
+    "event_id": "demo_pedestrians_ped_17",
+    "event_type": "pedestrian_exposure",
+    "timestamp": "2026-12-18T13:03:01+00:00",
+    "video_time_s": 52.6,
+    "gps": {
+      "lat": 11.019428,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_pedestrians",
+    "confidence": 0.77,
+    "data": {
+      "pedestrians": 1.47,
+      "two_wheelers": 0.0,
+      "vehicles": 10.77,
+      "max_near_vehicle": 2,
+      "share_of_time_near_vehicle": 0.6
+    },
+    "status": "needs second pass",
+    "detections_merged": 1,
+    "confirmation_count": 1,
+    "confirming_buses": [
+      "bus_04"
+    ]
+  },
+  {
+    "event_id": "demo_pedestrians_ped_18",
+    "event_type": "pedestrian_exposure",
+    "timestamp": "2026-12-18T13:03:01+00:00",
+    "video_time_s": 55.6,
+    "gps": {
+      "lat": 11.019578,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_pedestrians",
+    "confidence": 0.69,
+    "data": {
+      "pedestrians": 1.5,
+      "two_wheelers": 0.0,
+      "vehicles": 8.93,
+      "max_near_vehicle": 3,
+      "share_of_time_near_vehicle": 0.63
+    },
+    "status": "needs second pass",
+    "detections_merged": 1,
+    "confirmation_count": 1,
+    "confirming_buses": [
+      "bus_04"
+    ]
+  },
+  {
+    "event_id": "demo_pedestrians_ped_19",
+    "event_type": "pedestrian_exposure",
+    "timestamp": "2026-12-18T13:03:01+00:00",
+    "video_time_s": 58.6,
+    "gps": {
+      "lat": 11.019728,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_pedestrians",
+    "confidence": 0.44,
+    "data": {
+      "pedestrians": 1.37,
+      "two_wheelers": 0.0,
+      "vehicles": 10.8,
+      "max_near_vehicle": 2,
+      "share_of_time_near_vehicle": 0.7
+    },
+    "status": "needs second pass",
+    "detections_merged": 1,
+    "confirmation_count": 1,
+    "confirming_buses": [
+      "bus_04"
+    ]
+  },
+  {
+    "event_id": "demo_pedestrians_ped_21",
+    "event_type": "pedestrian_exposure",
+    "timestamp": "2026-12-18T13:03:01+00:00",
+    "video_time_s": 63.6,
+    "gps": {
+      "lat": 11.019928,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_pedestrians",
+    "confidence": 0.47,
+    "data": {
+      "pedestrians": 2.4,
+      "two_wheelers": 0.0,
+      "vehicles": 12.1,
+      "max_near_vehicle": 2,
+      "share_of_time_near_vehicle": 1.0
+    },
+    "status": "needs second pass",
+    "detections_merged": 2,
+    "confirmation_count": 1,
+    "confirming_buses": [
+      "bus_04"
+    ]
+  },
+  {
+    "event_id": "demo_potholes_pothole_1",
+    "event_type": "pothole",
+    "timestamp": "2026-12-18T13:02:32+00:00",
+    "video_time_s": 0.7,
+    "gps": {
+      "lat": 11.016895,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_potholes",
+    "confidence": 0.71,
+    "data": {
+      "size": "large",
+      "area_fraction": 0.0748,
+      "frames_seen": 8
+    },
+    "status": "needs second pass",
+    "detections_merged": 2,
+    "confirmation_count": 1,
+    "confirming_buses": [
+      "bus_04"
+    ]
+  },
+  {
+    "event_id": "demo_potholes_pothole_11",
+    "event_type": "pothole",
+    "timestamp": "2026-12-18T13:02:32+00:00",
+    "video_time_s": 41.9,
+    "gps": {
+      "lat": 11.018842,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_potholes",
+    "confidence": 0.54,
+    "data": {
+      "size": "large",
+      "area_fraction": 0.1768,
+      "frames_seen": 5
+    },
+    "status": "needs second pass",
+    "detections_merged": 2,
+    "confirmation_count": 1,
+    "confirming_buses": [
+      "bus_04"
+    ]
+  }
+]

@@ -1,0 +1,534 @@
+[
+  {
+    "event_id": "demo_traffic_count_0",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:03:33+00:00",
+    "video_time_s": 1.5,
+    "gps": {
+      "lat": 11.016875,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_traffic",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.17,
+      "two_wheelers": 0.0,
+      "vehicles": 8.17
+    }
+  },
+  {
+    "event_id": "demo_traffic_count_1",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:03:33+00:00",
+    "video_time_s": 4.5,
+    "gps": {
+      "lat": 11.017025,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_traffic",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.0,
+      "two_wheelers": 0.0,
+      "vehicles": 4.97
+    }
+  },
+  {
+    "event_id": "demo_traffic_count_2",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:03:33+00:00",
+    "video_time_s": 7.5,
+    "gps": {
+      "lat": 11.017175,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_traffic",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.0,
+      "two_wheelers": 0.0,
+      "vehicles": 3.17
+    }
+  },
+  {
+    "event_id": "demo_traffic_count_3",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:03:33+00:00",
+    "video_time_s": 10.5,
+    "gps": {
+      "lat": 11.017326,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_traffic",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.03,
+      "two_wheelers": 0.0,
+      "vehicles": 3.17
+    }
+  },
+  {
+    "event_id": "demo_traffic_count_4",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:03:33+00:00",
+    "video_time_s": 13.5,
+    "gps": {
+      "lat": 11.017476,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_traffic",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.0,
+      "two_wheelers": 0.0,
+      "vehicles": 2.77
+    }
+  },
+  {
+    "event_id": "demo_traffic_count_5",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:03:33+00:00",
+    "video_time_s": 16.5,
+    "gps": {
+      "lat": 11.017626,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_traffic",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.0,
+      "two_wheelers": 0.0,
+      "vehicles": 3.6
+    }
+  },
+  {
+    "event_id": "demo_traffic_count_6",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:03:33+00:00",
+    "video_time_s": 19.5,
+    "gps": {
+      "lat": 11.017776,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_traffic",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.0,
+      "two_wheelers": 0.0,
+      "vehicles": 5.8
+    }
+  },
+  {
+    "event_id": "demo_traffic_count_7",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:03:33+00:00",
+    "video_time_s": 22.5,
+    "gps": {
+      "lat": 11.017926,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_traffic",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.0,
+      "two_wheelers": 0.0,
+      "vehicles": 5.13
+    }
+  },
+  {
+    "event_id": "demo_traffic_count_8",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:03:33+00:00",
+    "video_time_s": 25.5,
+    "gps": {
+      "lat": 11.018076,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_traffic",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.27,
+      "two_wheelers": 0.0,
+      "vehicles": 6.67
+    }
+  },
+  {
+    "event_id": "demo_traffic_count_9",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:03:33+00:00",
+    "video_time_s": 28.5,
+    "gps": {
+      "lat": 11.018226,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_traffic",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.13,
+      "two_wheelers": 0.0,
+      "vehicles": 7.77
+    }
+  },
+  {
+    "event_id": "demo_traffic_count_10",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:03:33+00:00",
+    "video_time_s": 31.5,
+    "gps": {
+      "lat": 11.018377,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_traffic",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.07,
+      "two_wheelers": 0.0,
+      "vehicles": 7.47
+    }
+  },
+  {
+    "event_id": "demo_traffic_count_11",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:03:33+00:00",
+    "video_time_s": 34.5,
+    "gps": {
+      "lat": 11.018527,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_traffic",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.07,
+      "two_wheelers": 0.0,
+      "vehicles": 7.53
+    }
+  },
+  {
+    "event_id": "demo_traffic_count_12",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:03:33+00:00",
+    "video_time_s": 37.5,
+    "gps": {
+      "lat": 11.018677,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_traffic",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.1,
+      "two_wheelers": 0.0,
+      "vehicles": 8.1
+    }
+  },
+  {
+    "event_id": "demo_traffic_count_13",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:03:33+00:00",
+    "video_time_s": 40.5,
+    "gps": {
+      "lat": 11.018827,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_traffic",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.0,
+      "two_wheelers": 0.0,
+      "vehicles": 8.1
+    }
+  },
+  {
+    "event_id": "demo_traffic_count_14",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:03:33+00:00",
+    "video_time_s": 43.5,
+    "gps": {
+      "lat": 11.018977,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_traffic",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.0,
+      "two_wheelers": 0.0,
+      "vehicles": 10.43
+    }
+  },
+  {
+    "event_id": "demo_traffic_count_15",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:03:33+00:00",
+    "video_time_s": 46.5,
+    "gps": {
+      "lat": 11.019127,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_traffic",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.0,
+      "two_wheelers": 0.0,
+      "vehicles": 8.53
+    }
+  },
+  {
+    "event_id": "demo_traffic_count_16",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:03:33+00:00",
+    "video_time_s": 49.5,
+    "gps": {
+      "lat": 11.019277,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_traffic",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.0,
+      "two_wheelers": 0.0,
+      "vehicles": 7.43
+    }
+  },
+  {
+    "event_id": "demo_traffic_count_17",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:03:33+00:00",
+    "video_time_s": 52.6,
+    "gps": {
+      "lat": 11.019428,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_traffic",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.03,
+      "two_wheelers": 0.0,
+      "vehicles": 5.3
+    }
+  },
+  {
+    "event_id": "demo_traffic_count_18",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:03:33+00:00",
+    "video_time_s": 55.6,
+    "gps": {
+      "lat": 11.019578,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_traffic",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.0,
+      "two_wheelers": 0.0,
+      "vehicles": 6.5
+    }
+  },
+  {
+    "event_id": "demo_traffic_count_19",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:03:33+00:00",
+    "video_time_s": 58.6,
+    "gps": {
+      "lat": 11.019728,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_traffic",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.0,
+      "two_wheelers": 0.0,
+      "vehicles": 7.4
+    }
+  },
+  {
+    "event_id": "demo_traffic_count_20",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:03:33+00:00",
+    "video_time_s": 61.6,
+    "gps": {
+      "lat": 11.019878,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_traffic",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.0,
+      "two_wheelers": 0.0,
+      "vehicles": 8.13
+    }
+  },
+  {
+    "event_id": "demo_traffic_count_21",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:03:33+00:00",
+    "video_time_s": 64.6,
+    "gps": {
+      "lat": 11.020028,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_traffic",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.03,
+      "two_wheelers": 0.0,
+      "vehicles": 2.47
+    }
+  },
+  {
+    "event_id": "demo_traffic_count_22",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:03:33+00:00",
+    "video_time_s": 67.6,
+    "gps": {
+      "lat": 11.020178,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_traffic",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.0,
+      "two_wheelers": 0.0,
+      "vehicles": 0.57
+    }
+  },
+  {
+    "event_id": "demo_traffic_count_23",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:03:33+00:00",
+    "video_time_s": 70.6,
+    "gps": {
+      "lat": 11.020329,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_traffic",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.0,
+      "two_wheelers": 0.0,
+      "vehicles": 1.23
+    }
+  },
+  {
+    "event_id": "demo_traffic_count_24",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:03:33+00:00",
+    "video_time_s": 73.6,
+    "gps": {
+      "lat": 11.020479,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_traffic",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.07,
+      "two_wheelers": 0.0,
+      "vehicles": 2.2
+    }
+  },
+  {
+    "event_id": "demo_traffic_count_25",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:03:33+00:00",
+    "video_time_s": 76.6,
+    "gps": {
+      "lat": 11.020629,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_traffic",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.03,
+      "two_wheelers": 0.0,
+      "vehicles": 2.47
+    }
+  },
+  {
+    "event_id": "demo_traffic_count_26",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:03:33+00:00",
+    "video_time_s": 79.6,
+    "gps": {
+      "lat": 11.020779,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_traffic",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.0,
+      "two_wheelers": 0.0,
+      "vehicles": 5.37
+    }
+  },
+  {
+    "event_id": "demo_traffic_count_27",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:03:33+00:00",
+    "video_time_s": 82.5,
+    "gps": {
+      "lat": 11.020924,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_traffic",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.03,
+      "two_wheelers": 0.0,
+      "vehicles": 1.62
+    }
+  }
+]

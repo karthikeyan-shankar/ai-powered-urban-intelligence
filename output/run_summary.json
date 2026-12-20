@@ -1,0 +1,38 @@
+[
+  {
+    "clip": "demo_potholes.mp4",
+    "video_s": 48.8,
+    "frames_analysed": 488,
+    "processing_s": 29.0,
+    "speed_x_realtime": 1.68,
+    "potholes": 4,
+    "pedestrian_exposure_segments": 0,
+    "peak_pedestrians": 2,
+    "peak_two_wheelers": 2,
+    "gps": "simulated"
+  },
+  {
+    "clip": "demo_pedestrians.mp4",
+    "video_s": 64.1,
+    "frames_analysed": 640,
+    "processing_s": 31.7,
+    "speed_x_realtime": 2.02,
+    "potholes": 0,
+    "pedestrian_exposure_segments": 15,
+    "peak_pedestrians": 9,
+    "peak_two_wheelers": 2,
+    "gps": "simulated"
+  },
+  {
+    "clip": "demo_traffic.mp4",
+    "video_s": 84.0,
+    "frames_analysed": 839,
+    "processing_s": 60.6,
+    "speed_x_realtime": 1.39,
+    "potholes": 0,
+    "pedestrian_exposure_segments": 0,
+    "peak_pedestrians": 1,
+    "peak_two_wheelers": 0,
+    "gps": "simulated"
+  }
+]

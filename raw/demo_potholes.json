@@ -1,0 +1,401 @@
+[
+  {
+    "event_id": "demo_potholes_pothole_1",
+    "event_type": "pothole",
+    "timestamp": "2026-12-18T13:02:32+00:00",
+    "video_time_s": 0.7,
+    "gps": {
+      "lat": 11.016835,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_potholes",
+    "confidence": 0.71,
+    "data": {
+      "size": "large",
+      "area_fraction": 0.0748,
+      "frames_seen": 8
+    }
+  },
+  {
+    "event_id": "demo_potholes_pothole_4",
+    "event_type": "pothole",
+    "timestamp": "2026-12-18T13:02:32+00:00",
+    "video_time_s": 3.1,
+    "gps": {
+      "lat": 11.016955,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_potholes",
+    "confidence": 0.71,
+    "data": {
+      "size": "large",
+      "area_fraction": 0.0936,
+      "frames_seen": 5
+    }
+  },
+  {
+    "event_id": "demo_potholes_pothole_10",
+    "event_type": "pothole",
+    "timestamp": "2026-12-18T13:02:32+00:00",
+    "video_time_s": 39.7,
+    "gps": {
+      "lat": 11.018787,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_potholes",
+    "confidence": 0.51,
+    "data": {
+      "size": "large",
+      "area_fraction": 0.0791,
+      "frames_seen": 4
+    }
+  },
+  {
+    "event_id": "demo_potholes_pothole_11",
+    "event_type": "pothole",
+    "timestamp": "2026-12-18T13:02:32+00:00",
+    "video_time_s": 41.9,
+    "gps": {
+      "lat": 11.018897,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_potholes",
+    "confidence": 0.58,
+    "data": {
+      "size": "large",
+      "area_fraction": 0.1768,
+      "frames_seen": 5
+    }
+  },
+  {
+    "event_id": "demo_potholes_count_0",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:02:32+00:00",
+    "video_time_s": 1.5,
+    "gps": {
+      "lat": 11.016875,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_potholes",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.8,
+      "two_wheelers": 0.0,
+      "vehicles": 0.0
+    }
+  },
+  {
+    "event_id": "demo_potholes_count_1",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:02:32+00:00",
+    "video_time_s": 4.5,
+    "gps": {
+      "lat": 11.017025,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_potholes",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.53,
+      "two_wheelers": 0.0,
+      "vehicles": 0.0
+    }
+  },
+  {
+    "event_id": "demo_potholes_count_2",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:02:32+00:00",
+    "video_time_s": 7.5,
+    "gps": {
+      "lat": 11.017175,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_potholes",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.4,
+      "two_wheelers": 0.0,
+      "vehicles": 0.1
+    }
+  },
+  {
+    "event_id": "demo_potholes_count_3",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:02:32+00:00",
+    "video_time_s": 10.5,
+    "gps": {
+      "lat": 11.017326,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_potholes",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.43,
+      "two_wheelers": 0.0,
+      "vehicles": 0.0
+    }
+  },
+  {
+    "event_id": "demo_potholes_count_4",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:02:32+00:00",
+    "video_time_s": 13.5,
+    "gps": {
+      "lat": 11.017476,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_potholes",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.3,
+      "two_wheelers": 0.0,
+      "vehicles": 0.03
+    }
+  },
+  {
+    "event_id": "demo_potholes_count_5",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:02:32+00:00",
+    "video_time_s": 16.5,
+    "gps": {
+      "lat": 11.017626,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_potholes",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.03,
+      "two_wheelers": 0.0,
+      "vehicles": 0.0
+    }
+  },
+  {
+    "event_id": "demo_potholes_count_6",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:02:32+00:00",
+    "video_time_s": 19.5,
+    "gps": {
+      "lat": 11.017776,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_potholes",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.0,
+      "two_wheelers": 0.0,
+      "vehicles": 0.0
+    }
+  },
+  {
+    "event_id": "demo_potholes_count_7",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:02:32+00:00",
+    "video_time_s": 22.5,
+    "gps": {
+      "lat": 11.017926,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_potholes",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.03,
+      "two_wheelers": 0.0,
+      "vehicles": 0.0
+    }
+  },
+  {
+    "event_id": "demo_potholes_count_8",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:02:32+00:00",
+    "video_time_s": 25.5,
+    "gps": {
+      "lat": 11.018076,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_potholes",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.17,
+      "two_wheelers": 0.1,
+      "vehicles": 0.0
+    }
+  },
+  {
+    "event_id": "demo_potholes_count_9",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:02:32+00:00",
+    "video_time_s": 28.5,
+    "gps": {
+      "lat": 11.018226,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_potholes",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.33,
+      "two_wheelers": 0.0,
+      "vehicles": 0.0
+    }
+  },
+  {
+    "event_id": "demo_potholes_count_10",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:02:32+00:00",
+    "video_time_s": 31.5,
+    "gps": {
+      "lat": 11.018377,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_potholes",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.03,
+      "two_wheelers": 0.0,
+      "vehicles": 0.0
+    }
+  },
+  {
+    "event_id": "demo_potholes_count_11",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:02:32+00:00",
+    "video_time_s": 34.5,
+    "gps": {
+      "lat": 11.018527,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_potholes",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.53,
+      "two_wheelers": 0.0,
+      "vehicles": 0.0
+    }
+  },
+  {
+    "event_id": "demo_potholes_count_12",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:02:32+00:00",
+    "video_time_s": 37.5,
+    "gps": {
+      "lat": 11.018677,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_potholes",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.7,
+      "two_wheelers": 0.03,
+      "vehicles": 0.0
+    }
+  },
+  {
+    "event_id": "demo_potholes_count_13",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:02:32+00:00",
+    "video_time_s": 40.5,
+    "gps": {
+      "lat": 11.018827,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_potholes",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.5,
+      "two_wheelers": 0.1,
+      "vehicles": 0.1
+    }
+  },
+  {
+    "event_id": "demo_potholes_count_14",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:02:32+00:00",
+    "video_time_s": 43.5,
+    "gps": {
+      "lat": 11.018977,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_potholes",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.43,
+      "two_wheelers": 0.03,
+      "vehicles": 0.03
+    }
+  },
+  {
+    "event_id": "demo_potholes_count_15",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:02:32+00:00",
+    "video_time_s": 46.5,
+    "gps": {
+      "lat": 11.019127,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_potholes",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.0,
+      "two_wheelers": 0.3,
+      "vehicles": 0.17
+    }
+  },
+  {
+    "event_id": "demo_potholes_count_16",
+    "event_type": "vehicle_count",
+    "timestamp": "2026-12-18T13:02:32+00:00",
+    "video_time_s": 48.4,
+    "gps": {
+      "lat": 11.019222,
+      "lng": 76.9558
+    },
+    "gps_source": "simulated",
+    "bus_id": "bus_04",
+    "pass_id": "bus_04:demo_potholes",
+    "confidence": 0.35,
+    "data": {
+      "pedestrians": 0.0,
+      "two_wheelers": 0.0,
+      "vehicles": 0.0
+    }
+  }
+]

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Rider and Pedestrian Risk Map</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+    <!-- Leaflet (free, no API key) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"/>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Roboto', 'Inter', system-ui, sans-serif; background: #050505; color: #e0e0e0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
+
+        /* ─── Header ─── */
+        .header { display: flex; align-items: center; justify-content: space-between; padding: 0 24px; height: 60px; background: linear-gradient(90deg, #001b36 0%, #050505 100%); border-bottom: 2px solid #00e5ff; flex-shrink: 0; }
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        .header-left h1 { font-size: 18px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #ffffff; text-shadow: 0 0 5px rgba(0, 229, 255, 0.5); }
+        .header-left .logo-icon { color: #00e5ff; font-size: 32px; }
+
+        /* ─── Tabs ─── */
+        .tabs { display: flex; gap: 2px; margin-left: 40px; }
+        .tab-btn { background: #111; border: 1px solid #333; border-bottom: none; color: #888; padding: 10px 24px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; cursor: pointer; text-transform: uppercase; letter-spacing: 0.05em; transition: all 0.2s; border-radius: 4px 4px 0 0; }
+        .tab-btn:hover { color: #fff; background: #222; }
+        .tab-btn.active { background: #00e5ff; color: #000; font-weight: 800; border-color: #00e5ff; }
+
+        /* ─── Layout ─── */
+        .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; padding: 16px; gap: 16px; background-image: radial-gradient(#1a1a1a 1px, transparent 1px); background-size: 20px 20px; }
+        .tab-panel { display: none; flex: 1; flex-direction: column; gap: 16px; overflow: hidden; }
+        .tab-panel.active { display: flex; }
+
+        /* ─── KPI Row ─── */
+        .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; flex-shrink: 0; }
+        .kpi-card { background: rgba(17, 17, 17, 0.9); border: 1px solid #333; border-top: 3px solid #555; padding: 16px 20px; position: relative; box-shadow: inset 0 0 20px rgba(0,0,0,0.5); }
+        .kpi-card .accent { display: none; }
+        .kpi-label { font-size: 11px; font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #aaa; margin-bottom: 8px; }
+        .kpi-value { font-family: 'JetBrains Mono', monospace; font-size: 32px; font-weight: 800; color: #fff; text-shadow: 0 0 10px rgba(255,255,255,0.2); }
+        .kpi-sub { font-size: 11px; color: #777; margin-top: 6px; font-family: 'JetBrains Mono', monospace; }
+        .kpi-card.critical { border-top-color: #ff3d00; }
+        .kpi-card.critical .kpi-value { color: #ff3d00; text-shadow: 0 0 10px rgba(255, 61, 0, 0.4); }
+
+        /* ─── Pipeline Bar ─── */
+        .pipeline { background: rgba(17, 17, 17, 0.9); border: 1px solid #333; padding: 12px 20px; display: flex; align-items: center; gap: 20px; flex-shrink: 0; }
+        .pipeline-label { font-size: 11px; font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #00e5ff; white-space: nowrap; }
+        .pipeline-bar { flex: 1; height: 24px; background: #050505; border: 1px solid #444; display: flex; box-shadow: inset 0 2px 4px rgba(0,0,0,0.8); }
+        .pipe-seg { height: 100%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.05em; transition: width 0.5s ease; border-right: 1px solid #000; }
+        .pipe-raw { background: #444; color: #aaa; }
+        .pipe-verified { background: #008ba3; color: #fff; }
+        .pipe-ranked { background: #00e5ff; color: #000; }
+
+        /* ─── Map + Alerts split ─── */
+        .content-row { flex: 1; display: flex; gap: 16px; min-height: 0; }
+        .map-container { flex: 1; overflow: hidden; border: 1px solid #00e5ff; position: relative; background: #000; }
+        #map { width: 100%; height: 100%; filter: contrast(1.2) saturate(1.1); }
+        .leaflet-container { background: #050505 !important; }
+
+        /* ─── Filter Bar ─── */
+        .filter-bar { position: absolute; top: 15px; right: 15px; z-index: 1000; display: flex; gap: 8px; }
+        .filter-chip { padding: 6px 14px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: #000; cursor: pointer; transition: all 0.15s; opacity: 1; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.3); }
+        .filter-chip.off { opacity: 0.3; background: #444 !important; color: #888 !important; border-color: #222; }
+
+        /* ─── Alerts Sidebar ─── */
+        .alerts-panel { width: 350px; background: rgba(17, 17, 17, 0.9); border: 1px solid #333; display: flex; flex-direction: column; overflow: hidden; flex-shrink: 0; }
+        .alerts-header { padding: 14px 20px; background: #111; border-bottom: 1px solid #444; display: flex; justify-content: space-between; align-items: center; }
+        .alerts-header h2 { font-size: 13px; font-family: 'JetBrains Mono', monospace; font-weight: 800; color: #e0e0e0; letter-spacing: 0.1em; text-transform: uppercase; }
+        .live-badge { background: transparent; border: 1px solid #ff3d00; color: #ff3d00; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 800; padding: 2px 8px; animation: blink 1.5s infinite; }
+        @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+        .alerts-list { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+        .alert-card { background: #050505; border: 1px solid #333; padding: 14px; cursor: pointer; transition: border-color 0.2s; position: relative; }
+        .alert-card:hover { border-color: #00e5ff; }
+        .alert-card .left-bar { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
+        .alert-type { font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; font-family: 'JetBrains Mono', monospace; }
+        .alert-score { font-size: 11px; color: #00e5ff; font-family: 'JetBrains Mono', monospace; font-weight: 700; float: right; }
+        .alert-desc { font-size: 12px; color: #aaa; margin-top: 10px; line-height: 1.5; }
+        .alert-plate { font-family: 'JetBrains Mono', monospace; background: #ffb300; color: #000; padding: 4px 12px; font-size: 13px; font-weight: 800; display: inline-block; margin-top: 8px; letter-spacing: 0.15em; border: 1px solid #fff; }
+
+        /* ─── Scrollbar ─── */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #444; border-radius: 0; }
+        ::-webkit-scrollbar-thumb:hover { background: #00e5ff; }
+
+        /* ─── Incidents Tab ─── */
+        .incidents-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; overflow-y: auto; padding-right: 4px; }
+        .incident-card { background: rgba(17, 17, 17, 0.9); border: 1px solid #333; border-left: 3px solid #555; padding: 16px; }
+        .incident-card .type-badge { display: inline-block; padding: 4px 12px; font-size: 10px; font-family: 'JetBrains Mono', monospace; font-weight: 800; color: #000; text-transform: uppercase; letter-spacing: 0.05em; }
+        .incident-meta { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #aaa; margin-top: 12px; line-height: 2; }
+        .incident-meta strong { color: #fff; }
+
+        /* ─── Reports Tab ─── */
+        .reports-content { overflow-y: auto; padding-right: 4px; }
+        .report-section { background: rgba(17, 17, 17, 0.9); border: 1px solid #333; border-top: 2px solid #00e5ff; padding: 24px; margin-bottom: 20px; }
+        .report-section h2 { font-size: 18px; font-weight: 800; margin-bottom: 8px; letter-spacing: 0.05em; text-transform: uppercase; color: #fff; }
+        .report-section p { color: #aaa; font-size: 14px; line-height: 1.6; margin-bottom: 24px; }
+        .bandwidth-demo { display: flex; gap: 24px; align-items: stretch; }
+        .bw-card { flex: 1; background: #050505; border: 1px solid #333; padding: 20px; text-align: center; }
+        .bw-card h3 { font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; margin-bottom: 16px; }
+        .bw-card .big-num { font-family: 'JetBrains Mono', monospace; font-size: 42px; font-weight: 800; }
+        .plate-mock { background: #111; border: 1px solid #444; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-width: 250px; }
+        .plate-text { font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 800; background: #ffb300; color: #000; padding: 8px 20px; border: 2px solid #fff; letter-spacing: 0.2em; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+        .stat-row { display: flex; gap: 16px; margin-top: 20px; }
+        .stat-box { flex: 1; background: #050505; border: 1px solid #333; padding: 16px; text-align: center; border-bottom: 2px solid #555; }
+        .stat-box .stat-val { font-family: 'JetBrains Mono', monospace; font-size: 28px; font-weight: 800; }
+        .stat-box .stat-label { font-size: 11px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; color: #777; margin-top: 8px; letter-spacing: 0.05em; }
+    </style>
+</head>
+<body>
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<header class="header">
+    <div class="header-left">
+        <span class="material-symbols-outlined logo-icon" style="font-variation-settings: 'FILL' 1;">satellite_alt</span>
+        <div>
+            <h1>Rider and Pedestrian Risk Map</h1>
+        </div>
+    </div>
+    <div class="tabs">
+        <button class="tab-btn active" id="btn-command" onclick="switchTab('command')">Command Center</button>
+        <button class="tab-btn" id="btn-incidents" onclick="switchTab('incidents')">Ranked Fix List</button>
+    </div>
+    <div style="width: 200px;"></div><!-- spacer for centering -->
+</header>
+
+<!-- ═══════════════ MAIN ═══════════════ -->
+<div class="main">
+    <div id="gps-note" style="display:none; background:#ffb300; color:#000; padding:8px 14px; font-size:13px; font-weight:700;">Detections are real. Map positions are simulated because these clips have no GPS log.</div>
+
+    <!-- ──── TAB 1: COMMAND CENTER ──── -->
+    <div id="tab-command" class="tab-panel active">
+
+        <!-- KPI Cards -->
+        <div class="kpi-row">
+            <div class="kpi-card">
+                <div class="accent" style="background:#475569;"></div>
+                <div class="kpi-label">Raw Events</div>
+                <div class="kpi-value" id="kpi-raw">—</div>
+                <div class="kpi-sub">from bus video</div>
+            </div>
+            <div class="kpi-card">
+                <div class="accent" style="background:#0d9488;"></div>
+                <div class="kpi-label">Confirmed Sites</div>
+                <div class="kpi-value" id="kpi-confirmed">—</div>
+                <div class="kpi-sub">seen on 2+ bus passes</div>
+            </div>
+            <div class="kpi-card">
+                <div class="accent" style="background:#10b981;"></div>
+                <div class="kpi-label">Active Buses</div>
+                <div class="kpi-value" id="kpi-buses">—</div>
+                <div class="kpi-sub">in this data</div>
+            </div>
+            <div class="kpi-card critical">
+                <div class="accent" style="background:#ef4444;"></div>
+                <div class="kpi-label">Critical Alerts</div>
+                <div class="kpi-value" id="kpi-critical">—</div>
+                <div class="kpi-sub">requires attention</div>
+            </div>
+        </div>
+
+        <!-- Pipeline Progress -->
+        <div class="pipeline">
+            <div class="pipeline-label">Data Pipeline</div>
+            <div class="pipeline-bar">
+                <div class="pipe-seg pipe-raw" id="pipe-raw" style="width:100%;">RAW</div>
+                <div class="pipe-seg pipe-verified" id="pipe-verified" style="width:0%;">VERIFIED</div>
+                <div class="pipe-seg pipe-ranked" id="pipe-ranked" style="width:0%;">RANKED</div>
+            </div>
+        </div>
+
+        <!-- Map + Alerts -->
+        <div class="content-row">
+            <div class="map-container">
+                <!-- Filter Chips -->
+                <div class="filter-bar">
+                    <div class="filter-chip" style="background:#a855f7;" data-filter="pothole" onclick="toggleFilter(this)">Potholes</div>
+                    
+                    <div class="filter-chip" style="background:#14b8a6;" data-filter="vehicle" onclick="toggleFilter(this)">Vehicles</div>
+                    <div class="filter-chip" style="background:#facc15; color:#0f172a;" data-filter="pedestrian" onclick="toggleFilter(this)">Pedestrians</div>
+                </div>
+                <div id="map"></div>
+            </div>
+
+            <!-- Live Alerts Sidebar -->
+            <div class="alerts-panel">
+                <div class="alerts-header">
+                    <h2>Highest Risk</h2>
+                    
+                </div>
+                <div class="alerts-list" id="alerts-list">
+                    <div style="color:#64748b; text-align:center; padding:20px; font-size:13px;">Loading...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ──── TAB 2: INCIDENTS ──── -->
+    <div id="tab-incidents" class="tab-panel">
+        <div style="margin-bottom:8px;">
+            <h2 style="font-size:20px; font-weight:700;">Ranked Fix List</h2>
+            <p style="color:#94a3b8; font-size:13px;">Sites ordered by risk to pedestrians and two-wheeler riders.</p>
+        </div>
+        <div class="incidents-grid" id="incidents-grid"></div>
+    </div>
+
+    <script>
+// ═══════════════════════════════════════
+// TAB SWITCHING
+// ═══════════════════════════════════════
+function switchTab(id) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+    document.getElementById('tab-' + id).classList.add('active');
+    document.getElementById('btn-' + id).classList.add('active');
+
+    if (id === 'command') {
+        setTimeout(() => map.invalidateSize(), 100);
+    }
+}
+
+// ═══════════════════════════════════════
+// LEAFLET MAP (100% free, no API key)
+// ═══════════════════════════════════════
+const map = L.map('map', { zoomControl: false }).setView([11.0168, 76.9558], 14);
+
+// Stadia AlidadeSmoothDark — free, no key, dark theme
+L.tileLayer('https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png', {
+    maxZoom: 19,
+    attribution: '© Stadia Maps © OpenMapTiles © OpenStreetMap'
+}).addTo(map);
+
+L.control.zoom({ position: 'bottomright' }).addTo(map);
+
+const markers = L.markerClusterGroup({
+    spiderfyOnMaxZoom: true,
+    showCoverageOnHover: false,
+    maxClusterRadius: 50,
+    iconCreateFunction: function(cluster) {
+        const count = cluster.getChildCount();
+        return L.divIcon({
+            html: '<div style="background:#10b981; color:#fff; width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; font-family:JetBrains Mono; border:2px solid #fff; box-shadow:0 2px 8px rgba(0,0,0,0.4);">' + count + '</div>',
+            className: '',
+            iconSize: [36, 36]
+        });
+    }
+});
+map.addLayer(markers);
+
+const TYPE_COLORS = {
+    'pothole': '#a855f7',
+    'pedestrian_exposure': '#facc15',
+    'vehicle_count': '#14b8a6',
+    'missing_infra': '#64748b'
+};
+
+function createCircleIcon(color) {
+    return L.divIcon({
+        html: '<div style="width:14px;height:14px;border-radius:50%;background:' + color + ';border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.5);"></div>',
+        className: '',
+        iconSize: [14, 14],
+        iconAnchor: [7, 7]
+    });
+}
+
+// ═══════════════════════════════════════
+// FILTERS
+// ═══════════════════════════════════════
+const activeFilters = { pothole: true, incident: true, vehicle: true, pedestrian: true };
+
+function toggleFilter(el) {
+    const key = el.dataset.filter;
+    activeFilters[key] = !activeFilters[key];
+    el.classList.toggle('off');
+    renderMap(window._lastRawData || []);
+}
+
+function isVisible(evtType) {
+    if (evtType.includes('pothole')) return activeFilters.pothole;
+    if (evtType.includes('incident')) return activeFilters.incident;
+    if (evtType.includes('pedestrian')) return activeFilters.pedestrian;
+    if (evtType.includes('vehicle')) return activeFilters.vehicle;
+    return true;
+}
+
+// ═══════════════════════════════════════
+// RENDER FUNCTIONS
+// ═══════════════════════════════════════
+function renderMap(raw) {
+    markers.clearLayers();
+    raw.forEach(e => {
+        if (!isVisible(e.event_type)) return;
+        const lat = e.gps && e.gps.lat;
+        const lng = e.gps && e.gps.lng;
+        if (!lat || !lng) return;
+
+        const color = TYPE_COLORS[e.event_type] || '#14b8a6';
+        const icon = createCircleIcon(color);
+        const popup = '<div style="font-family:Inter,sans-serif;font-size:12px;min-width:180px;line-height:1.8;">' +
+            '<b style="font-size:13px;text-transform:uppercase;color:' + color + ';">' + e.event_type.replace(/_/g, ' ') + '</b><br/>' +
+            '<b>Confidence:</b> ' + (e.confidence * 100).toFixed(0) + '%<br/>' +
+            '<b>Bus:</b> ' + (e.bus_id || 'N/A') + '<br/>' +
+            '<b>Time:</b> ' + new Date(e.timestamp).toLocaleTimeString() +
+            (e.data && e.data.plate_number ? '<br/><b>Plate:</b> <span style="color:#facc15;font-weight:700;">' + e.data.plate_number + '</span>' : '') +
+            '</div>';
+        L.marker([lat, lng], { icon: icon }).bindPopup(popup).addTo(markers);
+    });
+}
+
+function renderAlerts(ranked) {
+    const list = document.getElementById('alerts-list');
+    list.innerHTML = '';
+    if (!ranked.length) {
+        list.innerHTML = '<div style="color:#64748b; text-align:center; padding:20px; font-size:13px;">No ranked alerts yet.</div>';
+        return;
+    }
+    ranked.forEach(a => {
+        const color = TYPE_COLORS[a.event_type] || '#64748b';
+        let desc = a.status + ' (' + a.confirmation_count + ' pass). Model confidence: ' + (a.confidence * 100).toFixed(0) + '%';
+        if (a.data && a.data.plate_number) {
+            desc += '<div class="alert-plate">' + a.data.plate_number + '</div>';
+        }
+        const html = '<div class="alert-card">' +
+            '<div class="left-bar" style="background:' + color + ';"></div>' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;padding-left:10px;">' +
+                '<span class="alert-type" style="color:' + color + ';">' + a.event_type.replace(/_/g, ' ') + '</span>' +
+                '<span class="alert-score">Score: ' + a.severity_score.toFixed(2) + '</span>' +
+            '</div>' +
+            '<div class="alert-desc" style="padding-left:10px;">' + desc + '</div>' +
+        '</div>';
+        list.insertAdjacentHTML('beforeend', html);
+    });
+}
+
+function renderIncidents(ranked) {
+    const grid = document.getElementById('incidents-grid');
+    grid.innerHTML = '';
+    if (!ranked.length) {
+        grid.innerHTML = '<div style="color:#64748b; grid-column:1/-1; text-align:center; padding:40px;">No verified issues found. Run the detection pipeline.</div>';
+        return;
+    }
+    
+    ranked.sort((a, b) => b.severity_score - a.severity_score);
+
+    ranked.forEach((e, index) => {
+        const color = e.severity_score > 0.7 ? '#ef4444' : (e.severity_score > 0.4 ? '#f59e0b' : '#10b981');
+        const rankNum = index + 1;
+        
+        let meta = '<div style="display:flex; justify-content:space-between; align-items:center;">' +
+                   '  <div style="font-size: 18px; font-weight: bold; color: ' + color + ';">Priority Rank: #' + rankNum + '</div>' +
+                   '  <div style="font-size: 14px; background: #000; padding: 4px 8px; border: 1px solid #333; color: #00e5ff;">Risk: ' + (e.severity_score * 100).toFixed(1) + '/100</div>' +
+                   '</div>' +
+                   '<div style="margin-top: 10px; font-size: 14px; color: #cbd5e1; line-height: 1.6;">' +
+                   '  <strong style="color:white;">Issue Type:</strong> ' + e.event_type.replace(/_/g, ' ').toUpperCase() + '<br/>' +
+                   '  <strong style="color:white;">GPS Coordinates:</strong> ' + (e.gps ? e.gps.lat.toFixed(5) + ', ' + e.gps.lng.toFixed(5) : 'N/A') + '<br/>' +
+                   '  <strong style="color:#00ff00;">Verification:</strong> ' + e.status + '<br/>' +
+                   '  <strong style="color:white;">Why:</strong> hazard ' + e.scoring_breakdown.hazard + ', people exposed ' + e.scoring_breakdown.exposure + ', repeat sightings ' + e.scoring_breakdown.recurrence +
+                   '</div>';
+
+        const html = '<div style="background: #111; border-left: 5px solid ' + color + '; border-radius: 4px; padding: 15px; margin-bottom: 10px;">' +
+                     meta +
+                     '</div>';
+        grid.insertAdjacentHTML('beforeend', html);
+    });
+}
+
+// ═══════════════════════════════════════
+// MAIN DATA LOADER
+// ═══════════════════════════════════════
+async function loadDashboard() {
+    try {
+        const [statsRes, rawRes, rankedRes] = await Promise.all([
+            fetch('/api/stats'), fetch('/api/raw'), fetch('/api/ranked')
+        ]);
+        const stats = await statsRes.json();
+        const raw = await rawRes.json();
+        const ranked = await rankedRes.json();
+
+        window._lastRawData = raw;
+
+        // KPIs
+        document.getElementById('kpi-raw').textContent = stats.raw_count;
+        document.getElementById('kpi-confirmed').textContent = stats.confirmed_count;
+        document.getElementById('kpi-critical').textContent = stats.critical_count;
+        document.getElementById('kpi-buses').textContent = stats.bus_count || 1;
+
+        // Pipeline bar (show clustering reduction)
+        const rawN = stats.raw_count || 1;
+        const confN = stats.confirmed_count;
+        const rankN = stats.ranked_count;
+        const rawPct = Math.max(100 - Math.round((confN / rawN) * 100) - Math.round((rankN / rawN) * 100), 10);
+        const confPct = Math.round((confN / rawN) * 100);
+        const rankPct = Math.round((rankN / rawN) * 100);
+        document.getElementById('pipe-raw').style.width = rawPct + '%';
+        document.getElementById('pipe-raw').textContent = 'RAW ' + rawN;
+        document.getElementById('pipe-verified').style.width = confPct + '%';
+        document.getElementById('pipe-verified').textContent = confN ? 'CONFIRMED ' + confN : '';
+        document.getElementById('pipe-ranked').style.width = rankPct + '%';
+        document.getElementById('pipe-ranked').textContent = 'RANKED ' + rankN;
+
+        // Map
+        renderMap(raw);
+
+        // Alerts
+        renderAlerts(ranked);
+
+        // Incidents Tab
+        renderIncidents(ranked);
+
+        const simulated = raw.some(e => e.gps_source === 'simulated');
+        document.getElementById('gps-note').style.display = simulated ? 'block' : 'none';
+
+    } catch (err) {
+        console.error('Dashboard load error:', err);
+    }
+}
+
+// Initial load + auto-refresh
+loadDashboard();
+setInterval(loadDashboard, 5000);
+if (location.hash === '#ranked') switchTab('incidents');
+</script>
+</body>
+</html>
